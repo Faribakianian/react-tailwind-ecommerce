@@ -12,6 +12,8 @@ interface ShoppingCartContex{
     handleIncreaseProductQty:(id : number) => void
     handleDecraseProductQty:(id : number) => void
     getProductQty :(id : number) => number
+    handleRemoveProduct:(id : number) => void
+
 }
 
 export const ShoppingCartContex = createContext<ShoppingCartContex>({} as ShoppingCartContex);
@@ -61,9 +63,13 @@ export function ShoppingCartProvaider ({children}:ShoppingCartProvaider){
     const getProductQty =(id : number) =>{
      return cartItems.find(item => item.id == id)?.qty  || 0
     }
+    const handleRemoveProduct =(id : number)=>{
+        setCartItems(currentItems => currentItems.filter(item => item.id != id))
+       
+    }
 
     return(
-        <ShoppingCartContex.Provider value={{cartItems , handleIncreaseProductQty ,handleDecraseProductQty , getProductQty }}>
+        <ShoppingCartContex.Provider value={{cartItems , handleIncreaseProductQty ,handleDecraseProductQty , getProductQty ,handleRemoveProduct}}>
           {children}
         </ShoppingCartContex.Provider>
     )
