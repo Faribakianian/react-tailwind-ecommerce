@@ -1,13 +1,12 @@
-import { useContext } from "react";
 import Button from "../../components/button/Button";
 import CartItem from "../../components/cartItem/CartItem";
 import Container from "../../components/container/container";
-import { ShoppingCartContex } from "../../components/context/shoppingCartContext";
+import {  useShoppingCartContex } from "../../components/context/shoppingCartContext";
 
 
 const Cart = () => {
 
-   const {}=useContext(ShoppingCartContex)
+   const {cartItems}=useShoppingCartContex()
    
     return (
        <Container>
@@ -22,8 +21,10 @@ const Cart = () => {
                   <Button className="w-full mt-9 !py-2" variant="success"> ثبت سفارش</Button>
               </div>
               <div className="col-span-5 ">
-                 <CartItem/>
-                 <CartItem/>
+                  {cartItems.map((item=>(
+                     <CartItem {...item}/>
+                  )))}
+                 
               </div>
         </div>
        </Container>

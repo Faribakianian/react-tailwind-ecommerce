@@ -22,49 +22,56 @@ import { useShoppingCartContex } from "../../components/context/shoppingCartCont
     
        <Container>
          <div className="pt-24 flex overflow-hidden justify-end ">
-              <div className="border  gap-5 p-4 h-[450px]  grid grid-cols-12" >
-                 <div className=" space-y-4 bg-gray-100 p-14 text-left col-span-9 ">
-                    <p  className="font-bold text-[25px]" > {product?.title}</p>
+              <div className="grid-rows-2 gap-5 p-2 h-auto justify-center  grid lg:grid-cols-4" >
+                  <div className=" row-span-1 lg:order-last flex justify-end items-start lg:col-span-3 ">
+                  <div className="pt-11 pr-5 text-right">
+                     <p  className="font-bold text-[25px]" > {product?.title}</p>
                     <p className="pt-6" >{product?.description}</p>
                     <span className="text-gray-700"> {product?.price}$</span>
-                    <div className="pt-16">
+                    </div>
+                      <img className="rounded w-[350px]  " src={product?.image1} alt=""  />
+                 </div>
+                
+                 <div className="row-span-1  lg:order-first lg:col-span-1  w-full h-full  border-r border-r-purple-800   ">
+                    
+                    <p className="text-right pb-11 p-6 border-b">  برند : دیلی شاپ</p>
                   
                     {
                     getProductQty (parseInt(params.id as string)) === 0 ? 
-                   <Button variant="primary"  className="mt-4 w-[50%] text-[18px] !py-4" onClick={()=>
+                   <div className="flex justify-center">
+                    <Button variant="black"  className="mt-4 left-0 w-[200px] text-[18px] !py-4" onClick={()=>
                     handleIncreaseProductQty(parseInt(params.id as string)) }>
-                    add to cart
+                    افزودن به سبد خرید
                     </Button>  
+                   </div>
                     :
-                    <>
-                    <div className=" grid grid-cols-3 w-[25%]  ">
-                     <Button variant="primary"  className="mt-4  text-[18px] " onClick={()=>
+                    <div className="w-full    " >
+                    <div className=" flex  justify-center items-center w- p-6">
+                     <Button variant="primary"  className="mt-4 mr-4 w-[100px] text-[18px] " onClick={()=>
                     handleIncreaseProductQty(parseInt(params.id as string)) }>
                      +
                     </Button>  
-                     <span className="flex justify-center items-center  ">{getProductQty (parseInt(params.id as string))}</span>
-                     <Button variant="primary"  className="mt-4  text-[18px] " onClick= {()=>
+                     <span className="  ">{getProductQty (parseInt(params.id as string))}</span>
+                     <Button variant="primary"  className="mt-4 ml-4 w-[100px] text-[18px] " onClick= {()=>
                     handleDecraseProductQty(parseInt(params.id as string)) }>
                     -
                      </Button>
                     </div>
-                    <div>
-                    <Button variant="danger"  className="mt-4 w-[25%] text-[18px] " onClick={()=>
+                    <div className="  flex justify-center  p-6">
+                    <Button variant="danger"  className="w-[200px]" onClick={()=>
                     handleRemoveProduct(parseInt(params.id as string)) }>
-                    Remove
+                    حذف از سبد خرید
                     </Button> 
                      </div>
 
-                    </>
+                    </div>
                     }
                    
-                    </div>
+                    
              
                  </div>
-                 <div className=" col-span-3 ">
-                 <img className="rounded" src={product?.image} alt=""  />
                 
-                 </div>
+                 
         </div>
          </div>
         

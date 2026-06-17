@@ -5,8 +5,10 @@ export interface IProduct {
   price: number
   description: string
   category: string
-  image: string
+  image1: string
+  imagehover?:string
   rating: IProductRating
+  
 }
 
 export interface IProductRating {

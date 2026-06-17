@@ -5,11 +5,13 @@ interface Ilayot{
 }
 
 function Layout ({children} :Ilayot){
+    
     return(
-        <>
+        <div>
             <Navbar/>
-           {children}  
-        </>
+            {children}
+        </div>
     )
+
 }
  export default Layout
