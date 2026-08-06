@@ -7,7 +7,7 @@ import Searchicon from "../../assets/icon/searchicon"
 import CrossIcon from "../../assets/icon/CrossIcon"
 import { useShoppingCartContex } from "../context/shoppingCartContext"
 import Hamburger from "../../assets/icon/Hamburger"
-import Modal from "../modal/Modal"
+
 
 
 
