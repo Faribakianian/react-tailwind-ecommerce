@@ -14,10 +14,11 @@ import Modal from "../modal/Modal"
 function Navbar (){
 
  
- const [menoIsOpen , setMenoIsOpen] =useState(false)
+  
+  const [menoIsOpen , setMenoIsOpen] =useState(false)
   const {cartQty}=useShoppingCartContex()
- 
- const handler = (e:React.MouseEvent<HTMLButtonElement>) =>
+
+ const handler = (e:React.MouseEvent<HTMLDivElement>) =>
  { const target =e.target as HTMLElement;
    if  (target.id === "wrapper ")  { setMenoIsOpen(false); } else {setMenoIsOpen(true)}
   
@@ -49,10 +50,10 @@ function Navbar (){
 
              <div className=" flex pr-0 items-center ">
                  <div className=" ">
-                   <div className="flex  relative h-14 cursor-pointer w-14"  >
-                   
+                   <Link className="flex  relative h-14 w-14" to="/cart">
+                   <Carticon className="h-11 w-11" />
                    <span className="absolute rounded-full w-5 h-5 text-center bg-red-600 text-white text-[13px] top-0 right-0">{cartQty !== 0 ? cartQty : ""}</span>
-                   </div>
+                   </Link>
                  
                  </div>
                  <div className="hidden md:flex h-10 bg-neutral-100 ml-2  flex-row-reverse items-center justify-start border rounded-lg mr-7">
